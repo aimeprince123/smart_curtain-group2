@@ -8,240 +8,386 @@
 <title>Smart Curtain System Project Profile</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
-/* GENERAL STYLING */
+/* RESET */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
+/* BODY */
 body {
-    font-family: Arial, sans-serif;
-    background: #eef2f7;
-    color: #222;
-    line-height: 1.7;
+    font-family: 'Poppins', Arial, sans-serif;
+    background: linear-gradient(135deg, #eaf2ff, #f5f8fc);
+    color: #263449;
+    line-height: 1.8;
+    padding: 25px 15px;
 }
 
+/* CONTAINER */
 .container {
-    max-width: 950px;
-    margin: 30px auto;
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 50px;
     background: white;
-    padding: 40px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    border-radius: 10px;
+    border-radius: 18px;
+    box-shadow: 0 15px 45px rgba(18,60,105,0.12);
 }
 
 /* COVER PAGE */
 .cover {
-    text-align: center;
-    padding: 40px 20px;
+    min-height: 750px;
+    padding: 55px 35px;
     border: 3px solid #123c69;
-    margin-bottom: 35px;
-    min-height: 700px;
+    border-radius: 15px;
+    background: linear-gradient(145deg,#fff,#edf5ff);
     display: flex;
     flex-direction: column;
     justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 55px;
+    position: relative;
+    overflow: hidden;
+}
+
+.cover::before {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: rgba(18,60,105,0.06);
+    border-radius: 50%;
+    top: -100px;
+    right: -80px;
 }
 
 .cover h1 {
+    font-size: 42px;
+    font-weight: 800;
     color: #123c69;
-    font-size: 34px;
+    letter-spacing: 2px;
     margin: 25px 0;
 }
 
 .cover h2 {
+    font-size: 21px;
+    color: #345b85;
     margin: 15px 0;
-    color: #444;
 }
 
 .cover h3 {
     color: #123c69;
+    font-size: 22px;
+    margin-top: 30px;
 }
 
 .cover p {
+    color: #52657d;
     text-align: center;
 }
 
+/* MEMBERS */
 .members {
-    background: #f2f6fc;
-    border-left: 5px solid #123c69;
-    padding: 20px;
-    margin-top: 20px;
+    width: 85%;
+    max-width: 500px;
+    background: white;
+    border-left: 6px solid #123c69;
+    border-radius: 10px;
+    padding: 25px 35px;
+    margin-top: 25px;
     text-align: left;
+    box-shadow: 0 8px 25px rgba(18,60,105,0.08);
 }
 
 .members ol {
-    margin-left: 30px;
+    margin-left: 25px;
 }
 
-/* SECTION HEADINGS */
+.members li {
+    padding: 5px 0;
+    color: #263449;
+    font-weight: 500;
+}
+
+/* HEADINGS */
 .section-title {
+    font-size: 24px;
+    font-weight: 700;
     color: #123c69;
-    border-bottom: 2px solid #123c69;
-    padding-bottom: 8px;
-    margin-top: 35px;
-    margin-bottom: 15px;
+    border-left: 6px solid #2c80c5;
+    border-bottom: 2px solid #dce8f5;
+    padding: 10px 15px;
+    margin-top: 50px;
+    margin-bottom: 25px;
+    background: linear-gradient(to right,#edf5ff,#fff);
+    border-radius: 5px;
 }
 
 h3 {
-    margin-top: 15px;
-    color: #123c69;
+    color: #1c5488;
+    font-size: 19px;
+    margin: 25px 0 12px;
 }
 
 p {
+    font-size: 15px;
+    color: #48576b;
     text-align: justify;
-    margin-bottom: 15px;
+    margin-bottom: 18px;
 }
 
+/* LISTS */
 ul, ol {
     margin-left: 30px;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
 }
 
 li {
-    margin-bottom: 8px;
+    padding-left: 5px;
+    margin-bottom: 12px;
+    color: #48576b;
+}
+
+li::marker {
+    color: #2c80c5;
+    font-weight: bold;
 }
 
 /* EQUIPMENT GALLERY */
 .equipment-gallery {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 22px;
-    margin-top: 20px;
+    grid-template-columns: repeat(2,1fr);
+    gap: 25px;
+    margin-top: 30px;
 }
 
 .equipment-card {
+    background: white;
+    border: 1px solid #e2eaf3;
+    border-radius: 15px;
+    padding: 20px;
     text-align: center;
-    padding: 15px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    background: #f8faff;
+    box-shadow: 0 6px 20px rgba(18,60,105,0.07);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
     break-inside: avoid;
+}
+
+.equipment-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px rgba(18,60,105,0.14);
 }
 
 .equipment-card img {
     width: 100%;
-    height: 190px;
+    height: 210px;
     object-fit: contain;
-    background: white;
-    border-radius: 8px;
+    background: #f5f8fc;
+    border-radius: 10px;
+    padding: 10px;
 }
 
 .equipment-card h3 {
-    margin: 10px 0;
+    color: #123c69;
+    font-size: 18px;
+    margin: 18px 0 10px;
 }
 
 .equipment-card p {
-    text-align: center;
     font-size: 14px;
+    text-align: center;
+    color: #64748b;
 }
 
-/* COMPONENTS TABLE */
+/* TABLE */
 table {
     width: 100%;
     border-collapse: collapse;
-    margin: 20px 0;
-}
-
-th, td {
-    border: 1px solid #aaa;
-    padding: 12px;
-    text-align: left;
+    margin: 30px 0;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(18,60,105,0.07);
 }
 
 th {
     background: #123c69;
     color: white;
+    font-weight: 600;
+    text-align: left;
+    padding: 17px;
+}
+
+td {
+    padding: 15px 17px;
+    border: 1px solid #e1e8f0;
+    color: #48576b;
+    font-size: 14px;
+}
+
+tr:nth-child(even) {
+    background: #f1f6fc;
+}
+
+tr:hover {
+    background: #e5f1ff;
 }
 
 /* FOOTER */
 .footer {
+    margin-top: 65px;
+    padding: 35px 20px;
     text-align: center;
-    margin-top: 40px;
-    padding-top: 20px;
-    border-top: 2px solid #123c69;
+    background: #123c69;
+    border-radius: 12px;
+    color: white;
+}
+
+.footer h3 {
+    color: white;
+    font-size: 22px;
+    margin-bottom: 15px;
 }
 
 .footer p {
+    color: #dceaff;
     text-align: center;
+    font-size: 14px;
+    margin-bottom: 8px;
 }
 
 /* PRINT BUTTON */
 .print-btn {
     display: block;
-    margin: 25px auto;
-    padding: 13px 25px;
+    margin: 30px auto;
+    padding: 15px 35px;
     background: #123c69;
     color: white;
     border: none;
-    border-radius: 5px;
+    border-radius: 8px;
     font-size: 16px;
+    font-weight: 600;
     cursor: pointer;
+    transition: 0.3s;
 }
 
 .print-btn:hover {
-    background: #1e6091;
+    background: #2476b8;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(18,60,105,0.2);
 }
 
-/* MOBILE RESPONSIVENESS */
-@media(max-width: 600px) {
+/* MOBILE */
+@media(max-width:768px) {
+    body {
+        padding: 10px;
+    }
 
     .container {
+        padding: 25px 18px;
+        margin: 10px auto;
+    }
+
+    .cover {
+        min-height: 600px;
+        padding: 30px 15px;
+    }
+
+    .cover h1 {
+        font-size: 29px;
+    }
+
+    .cover h2 {
+        font-size: 17px;
+    }
+
+    .members {
+        width: 100%;
         padding: 20px;
-        margin: 10px;
+    }
+
+    .section-title {
+        font-size: 19px;
     }
 
     .equipment-gallery {
         grid-template-columns: 1fr;
     }
 
-    .cover h1 {
-        font-size: 27px;
-    }
-
     table {
-        font-size: 13px;
+        display: block;
+        overflow-x: auto;
     }
 
     th, td {
-        padding: 7px;
+        padding: 9px 6px;
+        font-size: 12px;
     }
 }
 
-/* PRINT SETTINGS */
+/* PRINT / PDF */
 @media print {
+    @page {
+        size: A4;
+        margin: 15mm;
+    }
 
     body {
         background: white;
+        padding: 0;
     }
 
     .container {
-        box-shadow: none;
-        margin: 0;
         width: 100%;
         max-width: 100%;
-        padding: 20px;
+        padding: 0;
+        margin: 0;
+        box-shadow: none;
+        border-radius: 0;
     }
 
     .print-btn {
-        display: none;
+        display: none !important;
     }
 
     .cover {
-        min-height: 90vh;
+        min-height: 260mm;
         page-break-after: always;
+        break-after: page;
+        box-shadow: none;
+    }
+
+    .equipment-card {
+        break-inside: avoid;
+        box-shadow: none;
     }
 
     .section-title {
         break-after: avoid;
     }
 
-    .equipment-card {
-        break-inside: avoid;
+    .footer, th {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .footer {
+        background: #123c69 !important;
+    }
+
+    th {
+        background: #123c69 !important;
+        color: white !important;
+    }
+
+    tr:nth-child(even) {
+        background: #f1f6fc !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
     }
 }
-
 </style>
 </head>
 
@@ -250,7 +396,6 @@ th {
 <div class="container">
 
 <!-- COVER PAGE -->
-
 <div class="cover">
 
     <h2>PROJECT PROFILE</h2>
@@ -259,16 +404,13 @@ th {
 
     <h2>Automatic Curtain Control Using ESP32 Technology</h2>
 
-    <p>
-        An Electronic and Smart Home Automation Project
-    </p>
+    <p>An Electronic and Smart Home Automation Project</p>
 
     <br>
 
     <h2>PREPARED BY:</h2>
 
     <div class="members">
-
         <ol>
             <li>ISHIMWE JENNY</li>
             <li>UWIZEYIMANA FIETTE</li>
@@ -277,98 +419,77 @@ th {
             <li>NDIZEYE AIME PRINCE</li>
             <li>MUHORACYEYE ALINE</li>
         </ol>
-
     </div>
 
-    <br>
-
     <h3>2026</h3>
-
 </div>
 
-
-<!-- 1. INTRODUCTION -->
-
+<!-- 1 INTRODUCTION -->
 <h2 class="section-title">1. INTRODUCTION</h2>
 
 <p>
-In today's rapidly developing world, technology plays an
-important role in improving the way people live and interact
-with their environment. The development of smart home
-automation systems has made it possible to control different
-household devices automatically, improving comfort,
-convenience, safety, and energy efficiency.
+In today's rapidly developing world, technology plays an important
+role in improving the way people live and interact with their
+environment. The development of smart home automation systems
+has made it possible to control household devices automatically,
+improving comfort, convenience and energy efficiency.
 </p>
 
 <p>
-The Smart Curtain System is an electronic home automation
-project designed to automatically open and close curtains
-using modern embedded technology. The system is built around
-an ESP32 microcontroller, which acts as the main control unit
-responsible for receiving information from sensors, processing
-data, and controlling the movement of the curtains.
+The Smart Curtain System is an electronic home automation project
+designed to automatically open and close curtains using modern
+embedded technology. The system is built around an ESP32
+microcontroller, which acts as the main control unit responsible
+for receiving information from sensors, processing data and
+controlling the movement of the curtains.
 </p>
 
 <p>
-The system uses an LDR (Light Dependent Resistor) sensor to
-detect the intensity of natural light in the surrounding
-environment and an RTC (Real-Time Clock) module to provide
-accurate time for scheduled operations. Based on the detected
-light intensity and programmed time, the ESP32 sends signals
-to a motor driver, which controls a DC gear motor to open or
-close the curtains automatically.
+The system uses an LDR (Light Dependent Resistor) sensor to detect
+the intensity of natural light and an RTC (Real-Time Clock) module
+to provide accurate time for scheduled operations. Based on the
+detected light intensity and programmed time, the ESP32 sends
+signals to a motor driver, which controls a DC gear motor to open
+or close the curtains automatically.
 </p>
 
 <p>
-Furthermore, the project incorporates a relay module to
-control a lamp, allowing the system to manage both natural
-and artificial lighting according to predefined conditions.
+Furthermore, the project incorporates a relay module to control
+a lamp, allowing the system to manage natural and artificial
+lighting according to predefined conditions.
 </p>
 
 <p>
 The main purpose of this project is to reduce manual curtain
-operation, improve indoor comfort, and demonstrate how
-electronic components, microcontrollers, and automation
-technologies can be integrated to develop practical smart
-home solutions.
+operation, improve indoor comfort and demonstrate how electronic
+components, microcontrollers and automation technologies can be
+integrated to develop practical smart home solutions.
 </p>
 
-<p>
-Through this project, we aim to demonstrate the practical
-application of electronics, programming, and embedded
-systems in solving everyday challenges using modern
-technology.
-</p>
-
-
-<!-- 2. PROBLEM STATEMENT -->
-
+<!-- 2 PROBLEM STATEMENT -->
 <h2 class="section-title">2. PROBLEM STATEMENT</h2>
 
 <p>
-Traditional curtains require people to open and close them
-manually. This can be inconvenient, especially when people
-are busy or away from home.
+Traditional curtains require people to open and close them manually.
+This can be inconvenient, especially when people are busy or away
+from home.
 </p>
 
 <p>
-There is a need to control natural lighting and indoor
-lighting more efficiently. This project aims to solve
-these problems by developing an automatic curtain system
-that responds to light intensity and scheduled time.
+There is a need to control natural lighting and indoor lighting
+more efficiently. This project aims to solve these problems by
+developing an automatic curtain system that responds to light
+intensity and scheduled time.
 </p>
 
-
-<!-- 3. OBJECTIVES -->
-
+<!-- 3 OBJECTIVES -->
 <h2 class="section-title">3. PROJECT OBJECTIVES</h2>
 
 <h3>3.1 Main Objective</h3>
 
 <p>
-To design and develop a smart curtain system that
-automatically controls curtains using ESP32, an LDR
-sensor and an RTC timer.
+To design and develop a smart curtain system that automatically
+controls curtains using ESP32, an LDR sensor and an RTC timer.
 </p>
 
 <h3>3.2 Specific Objectives</h3>
@@ -383,274 +504,144 @@ sensor and an RTC timer.
     <li>To improve comfort and home automation.</li>
 </ul>
 
-
-<!-- 4. PROJECT COMPONENTS WITH PICTURES -->
-
-<h2 class="section-title">
-4. PROJECT COMPONENTS WITH PICTURES
-</h2>
+<!-- 4 COMPONENTS WITH PICTURES -->
+<h2 class="section-title">4. PROJECT COMPONENTS WITH PICTURES</h2>
 
 <div class="equipment-gallery">
 
     <div class="equipment-card">
-
-        <img
-        src="https://probots.co.in/pub/media/catalog/product/cache/d8ddd0f9b0cd008b57085cd218b48832/e/s/esp32_wireless_bluetooth_38pin_development_board_with_cp2102_type-c_usb_interface_3_.jpg"
+        <img src="https://probots.co.in/pub/media/catalog/product/cache/d8ddd0f9b0cd008b57085cd218b48832/e/s/esp32_wireless_bluetooth_38pin_development_board_with_cp2102_type-c_usb_interface_3_.jpg"
         alt="ESP32 Board">
-
         <h3>1. ESP32 Board</h3>
-
-        <p>
-        Main controller that manages the smart curtain system.
-        </p>
-
+        <p>Main controller that manages the smart curtain system.</p>
     </div>
 
-
     <div class="equipment-card">
-
-        <img
-        src="https://quartzcomponents.com/cdn/shop/files/DS3231RTCPreciseReal-TimeClockI2CModule_AT24C323.jpg?v=1742982575"
+        <img src="https://quartzcomponents.com/cdn/shop/files/DS3231RTCPreciseReal-TimeClockI2CModule_AT24C323.jpg?v=1742982575"
         alt="RTC DS3231">
-
         <h3>2. RTC Timer (DS3231)</h3>
-
-        <p>
-        Keeps accurate time for automatic curtain scheduling.
-        </p>
-
+        <p>Keeps accurate time for automatic curtain scheduling.</p>
     </div>
 
-
     <div class="equipment-card">
-
-        <img
-        src="https://electrocrea.com/cdn/shop/files/sku_420031_4.jpg?v=1700367994&width=800"
+        <img src="https://electrocrea.com/cdn/shop/files/sku_420031_4.jpg?v=1700367994&width=800"
         alt="LDR Sensor">
-
         <h3>3. LDR Sensor</h3>
-
-        <p>
-        Detects light intensity in the environment.
-        </p>
-
+        <p>Detects light intensity in the environment.</p>
     </div>
 
-
     <div class="equipment-card">
-
-        <img
-        src="https://cdn.awsli.com.br/78/78150/produto/217642440/modulo_rele_5v_1_canal_optoacoplado_com_borne_kre_2-2f1hpbxoi6.jpg"
+        <img src="https://cdn.awsli.com.br/78/78150/produto/217642440/modulo_rele_5v_1_canal_optoacoplado_com_borne_kre_2-2f1hpbxoi6.jpg"
         alt="Relay Module">
-
         <h3>4. Relay Module</h3>
-
-        <p>
-        Controls switching of the lamp ON and OFF.
-        </p>
-
+        <p>Controls switching of the lamp ON and OFF.</p>
     </div>
 
-
     <div class="equipment-card">
-
-        <img
-        src="https://cdn.awsli.com.br/800x800/573/573703/produto/31730124/cc55034b90.jpg"
+        <img src="https://cdn.awsli.com.br/800x800/573/573703/produto/31730124/cc55034b90.jpg"
         alt="Motor Driver">
-
         <h3>5. Motor Driver (L298N)</h3>
-
-        <p>
-        Controls the speed and direction of the DC motor.
-        </p>
-
+        <p>Controls the speed and direction of the DC motor.</p>
     </div>
 
-
     <div class="equipment-card">
-
-        <img
-        src="https://image.made-in-china.com/2f0j00oeBhbvLJwigd/20mm-12V-Electric-DC-Gearbox-Motor-for-Curtain.jpg"
+        <img src="https://image.made-in-china.com/2f0j00oeBhbvLJwigd/20mm-12V-Electric-DC-Gearbox-Motor-for-Curtain.jpg"
         alt="DC Motor">
-
         <h3>6. DC Gear Motor</h3>
-
-        <p>
-        Provides movement to open and close the curtain.
-        </p>
-
+        <p>Provides movement to open and close the curtain.</p>
     </div>
 
-
     <div class="equipment-card">
-
-        <img
-        src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/LED_light_bulb.jpg/512px-LED_light_bulb.jpg"
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/LED_light_bulb.jpg/512px-LED_light_bulb.jpg"
         alt="LED Lamp">
-
         <h3>7. Lamp</h3>
-
-        <p>
-        Provides artificial lighting controlled by the relay.
-        </p>
-
+        <p>Provides artificial lighting controlled by the relay.</p>
     </div>
 
 </div>
 
-
-<!-- 5. COMPONENTS TABLE -->
-
-<h2 class="section-title">
-5. REQUIRED COMPONENTS AND FUNCTIONS
-</h2>
+<!-- 5 COMPONENTS TABLE -->
+<h2 class="section-title">5. REQUIRED COMPONENTS AND FUNCTIONS</h2>
 
 <table>
-
 <tr>
     <th>No.</th>
     <th>Component</th>
     <th>Function</th>
 </tr>
-
 <tr>
     <td>1</td>
     <td>ESP32 Board</td>
     <td>Main controller of the entire system.</td>
 </tr>
-
 <tr>
     <td>2</td>
     <td>RTC Timer</td>
     <td>Keeps time and controls scheduled operations.</td>
 </tr>
-
 <tr>
     <td>3</td>
     <td>LDR Sensor</td>
     <td>Detects the intensity of surrounding light.</td>
 </tr>
-
 <tr>
     <td>4</td>
     <td>Relay Module</td>
     <td>Switches the lamp ON and OFF.</td>
 </tr>
-
 <tr>
     <td>5</td>
     <td>Lamp</td>
     <td>Provides artificial lighting.</td>
 </tr>
-
 <tr>
     <td>6</td>
     <td>Motor Driver (L298N)</td>
     <td>Controls the direction and movement of the motor.</td>
 </tr>
-
 <tr>
     <td>7</td>
     <td>DC Motor</td>
     <td>Moves the curtain open and closed.</td>
 </tr>
-
 <tr>
     <td>8</td>
     <td>Power Supply</td>
     <td>Provides electrical power to the system.</td>
 </tr>
-
 <tr>
     <td>9</td>
     <td>Connecting Wires</td>
     <td>Connects all electronic components.</td>
 </tr>
-
 </table>
 
-
-<!-- 6. WORKING PRINCIPLE -->
-
+<!-- 6 WORKING PRINCIPLE -->
 <h2 class="section-title">6. WORKING PRINCIPLE</h2>
 
-<p>
-The Smart Curtain System operates through the following
-process:
-</p>
+<p>The Smart Curtain System operates through the following process:</p>
 
 <ol>
-
-    <li>
-    The LDR sensor detects the surrounding light intensity
-    and sends information to the ESP32.
-    </li>
-
-    <li>
-    The RTC timer provides the current time to the ESP32
-    for scheduled curtain operations.
-    </li>
-
-    <li>
-    The ESP32 processes information from the sensors and
-    the programmed schedule.
-    </li>
-
-    <li>
-    The ESP32 sends control signals to the motor driver
-    to open or close the curtain.
-    </li>
-
-    <li>
-    The relay module switches the lamp ON or OFF according
-    to the programmed conditions.
-    </li>
-
-    <li>
-    The system continues monitoring light intensity and
-    time to perform automatic operations.
-    </li>
-
+    <li>The LDR sensor detects surrounding light intensity and sends information to the ESP32.</li>
+    <li>The RTC timer provides the current time to the ESP32 for scheduled curtain operations.</li>
+    <li>The ESP32 processes information from the sensors and the programmed schedule.</li>
+    <li>The ESP32 sends control signals to the motor driver to open or close the curtain.</li>
+    <li>The relay module switches the lamp ON or OFF according to programmed conditions.</li>
+    <li>The system continues monitoring light intensity and time to perform automatic operations.</li>
 </ol>
 
-
-<!-- 7. SYSTEM FUNCTIONS -->
-
+<!-- 7 SYSTEM FUNCTIONS -->
 <h2 class="section-title">7. SYSTEM FUNCTIONS</h2>
 
 <ul>
-
-    <li>
-        <b>Automatic Curtain Control:</b>
-        Opens and closes curtains based on programmed light
-        and time conditions.
-    </li>
-
-    <li>
-        <b>Light Detection:</b>
-        Detects whether the environment is bright or dark.
-    </li>
-
-    <li>
-        <b>Time Scheduling:</b>
-        Uses the RTC timer to perform operations at selected times.
-    </li>
-
-    <li>
-        <b>Lamp Control:</b>
-        Uses the relay to switch the lamp ON and OFF.
-    </li>
-
-    <li>
-        <b>Motor Control:</b>
-        Uses a motor driver to move the curtain.
-    </li>
-
+    <li><b>Automatic Curtain Control:</b> Opens and closes curtains based on programmed light and time conditions.</li>
+    <li><b>Light Detection:</b> Detects whether the environment is bright or dark.</li>
+    <li><b>Time Scheduling:</b> Uses the RTC timer to perform operations at selected times.</li>
+    <li><b>Lamp Control:</b> Uses the relay to switch the lamp ON and OFF.</li>
+    <li><b>Motor Control:</b> Uses a motor driver to move the curtain.</li>
 </ul>
 
-
-<!-- 8. ADVANTAGES -->
-
+<!-- 8 ADVANTAGES -->
 <h2 class="section-title">8. ADVANTAGES OF THE PROJECT</h2>
 
 <ul>
@@ -662,9 +653,7 @@ process:
     <li>Can be expanded with additional smart features.</li>
 </ul>
 
-
-<!-- 9. APPLICATIONS -->
-
+<!-- 9 APPLICATIONS -->
 <h2 class="section-title">9. APPLICATIONS</h2>
 
 <ul>
@@ -675,9 +664,7 @@ process:
     <li>Conference rooms.</li>
 </ul>
 
-
-<!-- 10. CONCLUSION -->
-
+<!-- 10 CONCLUSION -->
 <h2 class="section-title">10. CONCLUSION</h2>
 
 <p>
@@ -698,24 +685,16 @@ embedded systems can be used to develop practical smart
 home solutions.
 </p>
 
-
 <!-- FOOTER -->
-
 <div class="footer">
-
     <h3>SMART CURTAIN PROJECT</h3>
-
     <p>Prepared by the six project members</p>
-
     <p>© 2026 All Rights Reserved</p>
-
 </div>
 
 </div>
-
 
 <!-- PRINT BUTTON -->
-
 <button class="print-btn" onclick="window.print()">
     PRINT / SAVE AS PDF
 </button>
